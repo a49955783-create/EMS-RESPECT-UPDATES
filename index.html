@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحديث مركز العمليات للصحة</title>
+    <link rel="icon" type="image/png" href="./logo-left.png" />
+</head>
+  <body>
+  <!-- Intro overlay: polished EMS ambulance effect (no sound) -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-card">
+      <div class="siren"><span class="light red"></span><span class="light blue"></span></div>
+      <div class="intro-title">EMS</div>
+      <div class="heartbeat"><span></span></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var el = document.getElementById('intro-overlay');
+      if(!el) return;
+      setTimeout(function(){ el.classList.add('hide'); }, 1400);
+      el.addEventListener('transitionend', function(){ el.remove && el.remove(); }, { once:true });
+    })();
+  </script>
+
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
